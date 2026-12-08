@@ -18,11 +18,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ TOP BAR (shared) ============ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-text">Personal &amp; international shopping across Ghana</p>
+      <ul class="topbar-links" role="list">
+        <li><a href="tel:+233550298191"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>055 029 8191</span></a></li>
+        <li><a href="https://wa.me/233550298191" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.6A11 11 0 0 0 20.5 3.5Z"/><path d="M8.5 9c.3 2.5 3 5.2 5.5 5.5l1.2-1.2 2 1-.5 1.5c-3.5.5-8.5-4.5-8-8L10.2 7l1 2-1.2 1.2"/></svg><span>WhatsApp us</span></a></li>
+      </ul>
+    </div>
+  </div>
 
   <!-- ============ HEADER (shared — keep identical on every page) ============ -->
   <header class="site-header" data-header>
@@ -79,28 +90,40 @@
 
         <div class="hero-visual">
           <!-- PLACEHOLDER IMAGE: replace with brand photography -->
-          <figure class="hero-img hero-img-main">
-            <img src="https://images.unsplash.com/photo-1513094735237-8f2714d57c13?auto=format&fit=crop&w=900&h=1150&q=80" alt="A shopper walking with a paper shopping bag" width="900" height="1150" fetchpriority="high" />
+          <figure class="hero-img">
+            <img src="https://images.unsplash.com/photo-1513094735237-8f2714d57c13?auto=format&fit=crop&w=900&h=1080&q=80" alt="A shopper walking with a paper shopping bag" width="900" height="1080" fetchpriority="high" />
           </figure>
-          <!-- PLACEHOLDER IMAGE -->
-          <figure class="hero-img hero-img-accent">
-            <img src="https://images.unsplash.com/photo-1592903297149-37fb25202dfa?auto=format&fit=crop&w=600&h=600&q=80" alt="A gift wrapped in cream floral paper" width="600" height="600" />
-          </figure>
-          <div class="hero-badge" aria-hidden="true">
-            <span class="hero-badge-big">5</span>
-            <span>shopping<br />categories</span>
+          <div class="hero-card">
+            <span class="hero-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <p><strong>Free to request</strong><span>You only pay after approving your quote</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ CATEGORY MARQUEE ============ -->
-    <div class="ribbon" aria-hidden="true">
-      <div class="ribbon-track">
-        <span>Fashion</span><span>Shoes</span><span>Beauty</span><span>Home essentials</span><span>Baby &amp; kids</span><span>Gifts</span><span>Lifestyle</span>
-        <span>Fashion</span><span>Shoes</span><span>Beauty</span><span>Home essentials</span><span>Baby &amp; kids</span><span>Gifts</span><span>Lifestyle</span>
+    <!-- ============ FEATURES STRIP ============ -->
+    <section class="features" aria-label="Why customers choose us">
+      <div class="container">
+        <ul class="features-grid" role="list">
+          <li class="feature">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div><h3>Free to request</h3><p>Ask for anything, no obligation</p></div>
+          </li>
+          <li class="feature">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+            <div><h3>Clear quotations</h3><p>See the full cost before you pay</p></div>
+          </li>
+          <li class="feature">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <div><h3>Local &amp; international</h3><p>Sourced wherever it's available</p></div>
+          </li>
+          <li class="feature">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            <div><h3>Delivery or collection</h3><p>Anywhere in Ghana</p></div>
+          </li>
+        </ul>
       </div>
-    </div>
+    </section>
 
     <!-- ============ SERVICES PREVIEW ============ -->
     <section class="section" aria-labelledby="services-title">
@@ -233,7 +256,7 @@
               <p>To make everyday shopping easier by helping individuals and families get the products they need through reliable sourcing, personal service and convenient delivery.</p>
             </article>
           </div>
-          <p style="margin-top: 2rem;"><a href="about.html" class="btn btn-outline">More about us</a></p>
+          <p class="section-more"><a href="about.html" class="btn btn-outline">More about us</a></p>
         </div>
       </div>
     </section>
@@ -282,7 +305,7 @@
           <details class="faq"><summary>What if I only have a picture of the item?</summary><p>That's fine. A picture or a clear description is often enough for us to find the item or something close to it.</p></details>
           <details class="faq"><summary>Can I collect my order instead of having it delivered?</summary><p>Yes. When your items arrive in Ghana, you can choose delivery or collection.</p></details>
         </div>
-        <p style="margin-top: 2rem;"><a href="faq.html" class="text-link">See all FAQs<span aria-hidden="true">→</span></a></p>
+        <p class="section-more"><a href="faq.html" class="text-link">See all FAQs<span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -348,7 +371,7 @@
           <!-- TEMPLATE: add email address when available -->
         </ul>
         <!-- TEMPLATE: replace "#" with the client's social media profile URLs -->
-        <ul role="list" class="social-list" style="margin-top: 1.25rem;">
+        <ul role="list" class="social-list">
           <li><a href="#" aria-label="Instagram (coming soon)">
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
           </a></li>

@@ -53,7 +53,7 @@
   });
 
   // Reset menu state when resizing up to desktop
-  window.matchMedia('(min-width: 1121px)').addEventListener('change', (mq) => {
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', (mq) => {
     if (mq.matches) setNav(false);
   });
 

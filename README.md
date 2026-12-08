@@ -35,5 +35,20 @@ Recommended image sizes: hero 900×1150, service cards 800×1000 (shown at 4:3),
 
 - **Colours:** black `#141210`, cream `#FBF7F0`, champagne `#F3E6CF`, gold `#C9A24B`.
   Gold text on light backgrounds uses `--gold-deep #7A5C1E` to meet WCAG AA contrast.
-- **Type:** Cormorant Garamond (headings), Jost (body). Body text scales from 16px to 18px. H1 scales from 46px to 84px.
+- **Fonts:** Playfair Display (page and section titles), Poppins (card titles, nav, buttons, labels), Roboto (body).
+- **Type scale** (matches the FTY website; tokens at the top of `styles.css`):
+
+  | Token | Size | Used for |
+  |---|---|---|
+  | `--fs-hero` | 60px / 66px (35px / 46px ≤767px) | Home hero headline |
+  | `--fs-xl` | 48px (35px ≤767px) | Inner page titles, CTA band |
+  | `--fs-h1` | 36px (30px ≤767px) | Section titles |
+  | `--fs-h2` / `--fs-h3` | 30px / 24px | Service rows, FAQ groups, brand statement |
+  | `--fs-h4` | 18px | Card titles, footer headings |
+  | `--fs-h5` | 16px | Lead text, feature titles, FAQ questions |
+  | `--fs-body` | 14px / 24px | Body text, buttons (uppercase) |
+  | `--fs-sm` / `--fs-xs` | 13px / 12px | Hints and meta / nav, eyebrows (uppercase) |
+
+  Form inputs switch to 16px on phones so iOS Safari doesn't zoom in when a field is tapped.
+- **Breakpoints:** 1199px (menu collapses), 991px (columns stack), 767px (mobile type), 575px (single column).
 "# allthingsprototype" 
