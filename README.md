@@ -35,7 +35,7 @@ Recommended image sizes: hero slides 1920×1080, page banners 1920×720, service
 
 - **Home hero** (`index.html`, `.hero-slider`): 4 slides, each an `<article data-slide>` with its own image, headline and buttons. To add a slide, copy an `<article>` and a matching `<button data-slider-dot>`. Only the first slide uses `<h1>`, the rest use `<h2>`, and every slide after the first keeps `aria-hidden="true" inert` in the markup.
 - **Inner page banners** (`.page-hero`): 3 decorative background photos each, rotating behind a fixed title.
-- **Timing:** `data-interval` on the `[data-slider]` element (ms). Home is 6500, banners 5500.
+- **Timing:** `data-interval` on the `[data-slider]` element (ms). Home is 3000, banners 5500.
 - **Behaviour:** autoplay pauses on hover, keyboard focus, hidden tabs and when off-screen. There's a pause button, ←/→ keys and swipe on phones. No autoplay or zoom when the visitor's device asks for reduced motion.
 
 ## Brand system

@@ -523,6 +523,16 @@ strong { font-weight: 500; color: var(--ink); }
 .slide.is-active .slide-content > :nth-child(3) { transition-delay: .65s; }
 .slide.is-active .slide-content > :nth-child(4) { transition-delay: .8s; }
 
+/* Home hero rotates every 3s: quicker crossfade and text entrance so the message is readable for longer */
+.hero-slider .slide { transition: opacity .7s var(--ease), visibility 0s linear .7s; }
+.hero-slider .slide.is-active { transition: opacity .7s var(--ease), visibility 0s; }
+.hero-slider .slide-bg { transition-duration: 4s; }
+.hero-slider .slide-content > * { transition-duration: .45s; }
+.hero-slider .slide.is-active .slide-content > :nth-child(1) { transition-delay: .1s; }
+.hero-slider .slide.is-active .slide-content > :nth-child(2) { transition-delay: .2s; }
+.hero-slider .slide.is-active .slide-content > :nth-child(3) { transition-delay: .3s; }
+.hero-slider .slide.is-active .slide-content > :nth-child(4) { transition-delay: .4s; }
+
 /* Slider controls */
 .slider-ui { position: absolute; left: 0; right: 0; bottom: 32px; z-index: 3; }
 .slider-ui-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-5); }
