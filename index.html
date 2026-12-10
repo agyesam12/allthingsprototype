@@ -67,39 +67,103 @@
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Personal &amp; international shopping · Ghana</p>
-          <h1 id="hero-title">You request, <em>we&nbsp;shop.</em></h1>
-          <p class="lead">
-            Clothing, shoes, beauty, home essentials, baby items and gifts, found and bought for you.
-            Tell us what you need and we'll do the running around.
-          </p>
-          <div class="hero-actions">
-            <a href="contact.html#request" class="btn btn-dark btn-lg">Make a request</a>
-            <a href="how-it-works.html" class="btn btn-outline btn-lg">See how it works</a>
-          </div>
-          <ul class="hero-assurances" role="list">
-            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> A clear quote before you pay</li>
-            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> A photo or description is enough</li>
-            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Delivery or collection in Ghana</li>
-          </ul>
-        </div>
 
-        <div class="hero-visual">
-          <!-- PLACEHOLDER IMAGE: replace with brand photography -->
-          <figure class="hero-img">
-            <img src="https://images.unsplash.com/photo-1513094735237-8f2714d57c13?auto=format&fit=crop&w=900&h=1080&q=80" alt="A shopper walking with a paper shopping bag" width="900" height="1080" fetchpriority="high" />
-          </figure>
-          <div class="hero-card">
-            <span class="hero-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <p><strong>Free to request</strong><span>You only pay after approving your quote</span></p>
+    <!-- ============ HERO SLIDER ============
+         Each slide: background image + message. Edit slides in one place.
+         PLACEHOLDER IMAGES: replace with brand photography (1920×1080 min). -->
+    <section class="hero-slider" data-slider data-interval="6500" aria-roledescription="carousel" aria-label="Featured services">
+      <div class="slides" data-slider-track aria-live="off">
+        <article class="slide is-active" data-slide role="group" aria-roledescription="slide" aria-label="1 of 4: Fashion">
+          <img class="slide-bg" src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1920&h=1080&q=75" alt="" width="1920" height="1080" fetchpriority="high" />
+          <div class="container slide-inner">
+            <div class="slide-content">
+              <p class="eyebrow eyebrow-light">Personal &amp; international shopping · Ghana</p>
+              <h1 class="slide-title">You request, <em>we&nbsp;shop.</em></h1>
+              <p class="slide-text">Clothing, shoes, beauty, home essentials, baby items and gifts, found and bought for you. Tell us what you need and we’ll do the running around.</p>
+              <div class="hero-actions">
+                <a href="contact.html#request" class="btn btn-gold btn-lg">Make a request</a>
+                <a href="how-it-works.html" class="btn btn-outline-light btn-lg">See how it works</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="slide" data-slide role="group" aria-roledescription="slide" aria-label="2 of 4: Gifts" aria-hidden="true" inert>
+          <img class="slide-bg" src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1920&h=1080&q=75" alt="" width="1920" height="1080" loading="lazy" />
+          <div class="container slide-inner">
+            <div class="slide-content">
+              <p class="eyebrow eyebrow-light">Gifts &amp; lifestyle</p>
+              <h2 class="slide-title">The perfect gift, <em>without the search.</em></h2>
+              <p class="slide-text">Birthdays, weddings, anniversaries and festive seasons. Tell us who it’s for and your budget, and we’ll find something they’ll love.</p>
+              <div class="hero-actions">
+                <a href="contact.html?category=gifts#request" class="btn btn-gold btn-lg">Request a gift</a>
+                <a href="services.html#gifts" class="btn btn-outline-light btn-lg">Explore gifts</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="slide" data-slide role="group" aria-roledescription="slide" aria-label="3 of 4: Family" aria-hidden="true" inert>
+          <img class="slide-bg" src="https://images.unsplash.com/photo-1766918780914-5df4a5a98c44?auto=format&fit=crop&w=1920&h=1080&q=75" alt="" width="1920" height="1080" loading="lazy" />
+          <div class="container slide-inner">
+            <div class="slide-content">
+              <p class="eyebrow eyebrow-light">Baby, children &amp; family</p>
+              <h2 class="slide-title">Family essentials, <em>sorted for you.</em></h2>
+              <p class="slide-text">From newborn basics to back-to-school lists, get what the family needs without spending a day in traffic and shops.</p>
+              <div class="hero-actions">
+                <a href="contact.html?category=baby#request" class="btn btn-gold btn-lg">Request family items</a>
+                <a href="services.html#baby" class="btn btn-outline-light btn-lg">Explore family</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="slide" data-slide role="group" aria-roledescription="slide" aria-label="4 of 4: Delivery" aria-hidden="true" inert>
+          <img class="slide-bg" src="https://images.unsplash.com/photo-1758523670564-d1d6a734dc0b?auto=format&fit=crop&w=1920&h=1080&q=75" alt="" width="1920" height="1080" loading="lazy" />
+          <div class="container slide-inner">
+            <div class="slide-content">
+              <p class="eyebrow eyebrow-light">Delivery or collection</p>
+              <h2 class="slide-title">From our hands <em>to your door.</em></h2>
+              <p class="slide-text">Once your items arrive in Ghana, we deliver to you or arrange a convenient collection. You’ll see the full cost before you pay.</p>
+              <div class="hero-actions">
+                <a href="contact.html#request" class="btn btn-gold btn-lg">Start your request</a>
+                <a href="how-it-works.html" class="btn btn-outline-light btn-lg">How delivery works</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="slider-ui">
+        <div class="container slider-ui-inner">
+          <div class="slider-dots">
+            <button type="button" class="slider-dot is-active" data-slider-dot="0" aria-label="Show slide 1: Fashion" aria-current="true">
+              <span class="dot-num">01</span>
+              <span class="dot-label">Fashion</span>
+              <span class="dot-bar" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="slider-dot" data-slider-dot="1" aria-label="Show slide 2: Gifts">
+              <span class="dot-num">02</span>
+              <span class="dot-label">Gifts</span>
+              <span class="dot-bar" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="slider-dot" data-slider-dot="2" aria-label="Show slide 3: Family">
+              <span class="dot-num">03</span>
+              <span class="dot-label">Family</span>
+              <span class="dot-bar" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="slider-dot" data-slider-dot="3" aria-label="Show slide 4: Delivery">
+              <span class="dot-num">04</span>
+              <span class="dot-label">Delivery</span>
+              <span class="dot-bar" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" data-slider-prev aria-label="Previous slide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="slider-btn slider-toggle " data-slider-toggle aria-label="Pause slideshow"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon-pause"><path d="M9 5v14M15 5v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="icon-play"><path d="M8 5v14l11-7z"/></svg></button>
+            <button type="button" class="slider-btn" data-slider-next aria-label="Next slide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
         </div>
       </div>
     </section>
+
 
     <!-- ============ FEATURES STRIP ============ -->
     <section class="features" aria-label="Why customers choose us">

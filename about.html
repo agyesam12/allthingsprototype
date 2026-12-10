@@ -67,25 +67,32 @@
 
   <main id="main">
 
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <section class="page-hero" data-slider data-interval="5500" aria-labelledby="page-title">
+      <!-- PLACEHOLDER IMAGES (decorative background rotation) -->
+      <div class="page-hero-bg" data-slider-track aria-hidden="true">
+        <div class="slide is-active" data-slide><img class="slide-bg" src="https://images.unsplash.com/photo-1766918780914-5df4a5a98c44?auto=format&fit=crop&w=1920&h=720&q=70" alt="" width="1920" height="720" fetchpriority="high" /></div>
+        <div class="slide" data-slide><img class="slide-bg" src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1920&h=720&q=70" alt="" width="1920" height="720" loading="lazy" /></div>
+        <div class="slide" data-slide><img class="slide-bg" src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1920&h=720&q=70" alt="" width="1920" height="720" loading="lazy" /></div>
+      </div>
+      <div class="container page-hero-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="index.html">Home</a></li>
             <li><span aria-current="page">About us</span></li>
           </ol>
         </nav>
-        <p class="eyebrow">About us</p>
+        <p class="eyebrow eyebrow-light">About us</p>
         <h1 id="page-title">Making everyday shopping <em>easier for everyone</em></h1>
         <p class="lead">We’re a personal and international shopping and lifestyle sourcing business based in Ghana.</p>
       </div>
+      <button type="button" class="slider-btn slider-toggle page-hero-toggle" data-slider-toggle aria-label="Pause slideshow"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon-pause"><path d="M9 5v14M15 5v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="icon-play"><path d="M8 5v14l11-7z"/></svg></button>
     </section>
 
     <section class="section" aria-labelledby="story-title">
       <div class="container about-grid">
         <div class="about-media reveal">
           <!-- PLACEHOLDER IMAGE: ideal spot for a photo of the founder or team -->
-          <img src="https://images.unsplash.com/photo-1629959000608-3ec4fc3194b5?auto=format&fit=crop&w=1000&h=1100&q=80" alt="A shopper with bags walking along a city street" width="1000" height="1100" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1592903297149-37fb25202dfa?auto=format&fit=crop&w=1000&h=1100&q=80" alt="A gift wrapped in cream floral paper" width="1000" height="1100" loading="lazy" />
         </div>
         <div class="about-copy">
           <p class="eyebrow">Who we are</p>

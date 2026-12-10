@@ -67,18 +67,25 @@
 
   <main id="main">
 
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <section class="page-hero" data-slider data-interval="5500" aria-labelledby="page-title">
+      <!-- PLACEHOLDER IMAGES (decorative background rotation) -->
+      <div class="page-hero-bg" data-slider-track aria-hidden="true">
+        <div class="slide is-active" data-slide><img class="slide-bg" src="https://images.unsplash.com/photo-1758523670564-d1d6a734dc0b?auto=format&fit=crop&w=1920&h=720&q=70" alt="" width="1920" height="720" fetchpriority="high" /></div>
+        <div class="slide" data-slide><img class="slide-bg" src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1920&h=720&q=70" alt="" width="1920" height="720" loading="lazy" /></div>
+        <div class="slide" data-slide><img class="slide-bg" src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1920&h=720&q=70" alt="" width="1920" height="720" loading="lazy" /></div>
+      </div>
+      <div class="container page-hero-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="index.html">Home</a></li>
             <li><span aria-current="page">Contact</span></li>
           </ol>
         </nav>
-        <p class="eyebrow">Contact &amp; requests</p>
+        <p class="eyebrow eyebrow-light">Contact &amp; requests</p>
         <h1 id="page-title">Tell us what <em>you need</em></h1>
         <p class="lead">Send us a request, a question or a photo of something you love. We’ll come back to you with availability and a clear quotation.</p>
       </div>
+      <button type="button" class="slider-btn slider-toggle page-hero-toggle" data-slider-toggle aria-label="Pause slideshow"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon-pause"><path d="M9 5v14M15 5v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="icon-play"><path d="M8 5v14l11-7z"/></svg></button>
     </section>
 
     <div class="container">

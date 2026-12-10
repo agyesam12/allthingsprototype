@@ -16,7 +16,9 @@
 
   /* ---------- Sticky header state ---------- */
   const header = document.querySelector('[data-header]');
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  // Header is transparent over the banner until it sticks (after the top bar scrolls away)
+  const topbar = document.querySelector('.topbar');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > (topbar?.offsetHeight || 0) + 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -29,6 +31,7 @@
     if (!toggle || !nav) return;
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
+    header?.classList.toggle('is-menu-open', open);
     if (toggleLabel) toggleLabel.textContent = open ? 'Close menu' : 'Open menu';
   };
 
@@ -56,6 +59,111 @@
   window.matchMedia('(min-width: 1200px)').addEventListener('change', (mq) => {
     if (mq.matches) setNav(false);
   });
+
+  /* ---------- Background sliders (home hero + page banners) ----------
+     Markup: [data-slider] > [data-slide]*, optional [data-slider-dot], [data-slider-prev],
+     [data-slider-next], [data-slider-toggle]. Interval from data-interval (ms).
+     Accessibility: pause button (WCAG 2.2.2), pauses on hover/focus, keyboard arrows,
+     hidden slides are inert, no autoplay when the user prefers reduced motion. */
+  const initSlider = (root) => {
+    const slides = [...root.querySelectorAll('[data-slide]')];
+    if (slides.length < 2) return;
+
+    const dots = [...root.querySelectorAll('[data-slider-dot]')];
+    const track = root.querySelector('[data-slider-track]');
+    const toggleBtn = root.querySelector('[data-slider-toggle]');
+    const interval = Number(root.dataset.interval) || 6000;
+    root.style.setProperty('--interval', `${interval}ms`);
+
+    let current = 0;
+    let timer = null;
+    let playing = !prefersReducedMotion;   // user's choice (pause button)
+    let held = false;                       // temporary hold (hover / focus / hidden tab)
+
+    const show = (index, fromUser = false) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        if (slide.matches('[role="group"]')) {
+          slide.toggleAttribute('inert', !active);
+          slide.setAttribute('aria-hidden', String(!active));
+        }
+      });
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.classList.remove('is-active');
+        if (active) {
+          void dot.offsetWidth;            // restart the progress-bar animation
+          dot.classList.add('is-active');
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
+      });
+      // Announce slide changes only when the user caused them
+      if (track && track.hasAttribute('aria-live')) track.setAttribute('aria-live', fromUser ? 'polite' : 'off');
+      if (fromUser) restart();
+    };
+
+    const stop = () => { clearInterval(timer); timer = null; };
+    const restart = () => {
+      stop();
+      if (playing && !held) timer = setInterval(() => show(current + 1), interval);
+    };
+
+    const setPlaying = (value) => {
+      playing = value;
+      root.classList.toggle('is-paused', !playing);
+      if (toggleBtn) toggleBtn.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+      if (playing) show(current); // restart progress bar from zero
+      restart();
+    };
+
+    const setHeld = (value) => {
+      held = value;
+      root.classList.toggle('is-held', held);
+      restart();
+    };
+
+    root.querySelector('[data-slider-prev]')?.addEventListener('click', () => show(current - 1, true));
+    root.querySelector('[data-slider-next]')?.addEventListener('click', () => show(current + 1, true));
+    dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.sliderDot), true)));
+    toggleBtn?.addEventListener('click', () => setPlaying(!playing));
+
+    // Hold while the pointer or keyboard focus is inside (only for interactive sliders)
+    if (dots.length) {
+      root.addEventListener('mouseenter', () => setHeld(true));
+      root.addEventListener('mouseleave', () => setHeld(false));
+      root.addEventListener('focusin', () => setHeld(true));
+      root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) setHeld(false); });
+
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(current - 1, true);
+        if (e.key === 'ArrowRight') show(current + 1, true);
+      });
+
+      // Swipe on touch screens
+      let startX = null;
+      root.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      root.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1), true);
+        startX = null;
+      });
+    }
+
+    // Don't advance in a background tab or when the slider is off-screen
+    document.addEventListener('visibilitychange', () => setHeld(document.hidden));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => setHeld(!entry.isIntersecting)).observe(root);
+    }
+
+    setPlaying(playing);
+  };
+
+  document.querySelectorAll('[data-slider]').forEach(initSlider);
 
   /* ---------- Reveal on scroll ---------- */
   const revealEls = document.querySelectorAll('.reveal');

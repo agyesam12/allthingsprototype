@@ -29,7 +29,14 @@ Links such as `contact.html?category=beauty#request` open the form with that cat
 | Confirm FAQ answers + About story with the client | `faq.html`, `index.html`, `about.html` |
 | WhatsApp number | `CONFIG.whatsappNumber` in `main.js` and the `wa.me` / `tel:` links on every page |
 
-Recommended image sizes: hero 900×1150, service cards 800×1000 (shown at 4:3), about 1000×1100, CTA background 1800×900. Export as WebP/JPEG under ~250 KB.
+Recommended image sizes: hero slides 1920×1080, page banners 1920×720, service cards 800×1000 (shown at 4:3), about 1000×1100, CTA background 1800×900. Export as WebP/JPEG under ~250 KB (hero slides under ~350 KB). Avoid photos showing other shops' logos.
+
+## Header sliders
+
+- **Home hero** (`index.html`, `.hero-slider`): 4 slides, each an `<article data-slide>` with its own image, headline and buttons. To add a slide, copy an `<article>` and a matching `<button data-slider-dot>`. Only the first slide uses `<h1>`, the rest use `<h2>`, and every slide after the first keeps `aria-hidden="true" inert` in the markup.
+- **Inner page banners** (`.page-hero`): 3 decorative background photos each, rotating behind a fixed title.
+- **Timing:** `data-interval` on the `[data-slider]` element (ms). Home is 6500, banners 5500.
+- **Behaviour:** autoplay pauses on hover, keyboard focus, hidden tabs and when off-screen. There's a pause button, ←/→ keys and swipe on phones. No autoplay or zoom when the visitor's device asks for reduced motion.
 
 ## Brand system
 
