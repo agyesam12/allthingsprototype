@@ -59,3 +59,19 @@ Recommended image sizes: hero slides 1920×1080, page banners 1920×720, service
   Form inputs switch to 16px on phones so iOS Safari doesn't zoom in when a field is tapped.
 - **Breakpoints:** 1199px (menu collapses), 991px (columns stack), 767px (mobile type), 575px (single column).
 "# allthingsprototype" 
+
+## Logo files (`assets/images/`)
+
+Generated from the client's `all-youth-logo.jpeg` (kept unchanged as the source):
+
+| File | Use |
+|---|---|
+| `logo-mark.png` | Bag icon, full colour: header once it turns solid on scroll |
+| `logo-mark-light.png` | Bag icon, reversed (cream + gold): header over the photo banners |
+| `logo.png` | Full lockup, full colour, transparent background: for light backgrounds, print, documents |
+| `logo-light.png` | Full lockup, reversed: footer |
+| `favicon-32.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons |
+
+The header pairs the bag icon with live text set in Montserrat (the logo's typeface), so the name stays sharp and readable at header size.
+The reversed versions were made by recolouring the artwork (black → white, dark brown → cream). Swap in official versions if the designer supplies them.
+An SVG of the logo would give sharper results at every size.
